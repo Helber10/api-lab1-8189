@@ -1,0 +1,49 @@
+=== GET /health ===
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 127.0.0.1:8080...
+* Connected to 127.0.0.1 (127.0.0.1) port 8080
+> GET /health HTTP/1.1
+> Host: 127.0.0.1:8080
+> User-Agent: curl/8.5.0
+> Accept: */*
+> X-Lab-Id: aluno-8189
+> 
+< HTTP/1.1 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.3
+< Date: Thu, 24 Dec 2026 01:34:48 GMT
+< Content-Type: application/json
+< Content-Length: 65
+< Connection: close
+< 
+{ [65 bytes data]
+100    65  100    65    0     0  18737      0 --:--:-- --:--:-- --:--:-- 21666
+* Closing connection
+{"service":"api-lab1-aluno-8189","stateless":true,"status":"ok"}
+
+=== PUT /itens/1 (invalido - sem nome) ===
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 127.0.0.1:8080...
+* Connected to 127.0.0.1 (127.0.0.1) port 8080
+> PUT /itens/1 HTTP/1.1
+> Host: 127.0.0.1:8080
+> User-Agent: curl/8.5.0
+> Accept: */*
+> Content-Type: application/json
+> X-Lab-Id: aluno-8189
+> Content-Length: 24
+> 
+} [24 bytes data]
+< HTTP/1.1 400 BAD REQUEST
+< Server: Werkzeug/3.1.9 Python/3.12.3
+< Date: Thu, 24 Dec 2026 01:34:48 GMT
+< Content-Type: application/json
+< Content-Length: 97
+< Connection: close
+< 
+{ [97 bytes data]
+100   121  100    97  100    24  30551   7559 --:--:-- --:--:-- --:--:-- 40333
+* Closing connection
+{"device_id":"dev-aluno-8189","error":"invalid_payload","message":"Campo 'nome' e obrigatorio."}
+
